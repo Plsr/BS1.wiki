@@ -1,0 +1,29 @@
+##stdin & stdout
+###File Descriptors
+* `stdin` -> 0
+* `stdout` -> 1
+* `stderr` -> 2
+
+###Redirect input and output
+Let's assume we have a simple Text-File `names` containing an unordered list of names
+```Tyler
+Frank
+Ben
+Dude
+Oliver
+Jenkins
+Guy
+```
+Now we'll sort this mess with the `sort` function. We're redirecting the input of `sort` with `sort < names` so now sort will take our textfile as input (__Note:__ This is kind of useless, since we could just call `sort names`, this example is just for illustration).  
+
+We can also redirect the output of `sort`. Let's assume we have another textfile, `sortedNames` which is empty. When we call `sort > sortedNames`, the output of `sort` will not be printed via `stdout`, but redirected to `sortedNames`.  
+`cat sortedNames` now gives us
+```
+Ben
+Dude
+Frank
+Guy
+Jenkins
+Oliver
+Tyler
+```
