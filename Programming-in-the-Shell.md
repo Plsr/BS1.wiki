@@ -34,6 +34,7 @@ case <word> in
 <pattern> ) <instructions>;;
 <pattern> ) <instructions>;;
 ...
+* ) <instructions>;; #Default
 esac #Looks weird, but its just "case" written backwards
 ```
 For an example of the usage of case have a look at the Script, there is an excellent example of how to improve the `cal` command which I don't want to just copy and I cannot come up with a better example right now.
