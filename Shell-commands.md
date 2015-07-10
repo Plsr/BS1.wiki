@@ -55,3 +55,28 @@ $ sh
 sh-3.2$ echo $name
 chris
 ```
+
+##Writing own commands
+Let's say we want to write a small command that lists us the number of files and directories in our current directory. We can achieve that by using `ls | wc -l` which lists all (visible) files and directories, gives that output to `wc` which counts only the lines.
+```
+$ vim num
+ls | wc -l
+```
+Assuming we're in a directory with 4 files, when we call our command we get the following
+```
+$ sh num 
+4
+```
+
+###Making the command executable
+We can now make the command executable with `chmod +x num` and call it with `./num`.  
+We can also make it executable globally by adding it to a directory we have listet in our `PATH` Variable. For illustration we'll add a new path to this variable here
+```Shell
+$ cd #Go to home directory
+$ mkdir bin #Create a bin directory 
+$ PATH=$PATH:/Users/Name/bin #Append our new directory to the PATH variable
+$ cd 
+$ mv num bin #Move our command to bin folder
+$ num
+16
+```
