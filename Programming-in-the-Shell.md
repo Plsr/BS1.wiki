@@ -52,7 +52,7 @@ fi #Again, just "if" backwards
 Let's stick with our example. Say we want to just determine if there are more or less than 10 files in the current directory (for whatever reason one would want to know that):
 ```Shell
 n=`ls | wc -l` #Save the number of files
-if [ $n -lt 10 ] #if the saved number is smaller then ten, mind the blanks
+if [ $n -lt 10 ] #if the saved number is smaller then ten do stuff; mind the blanks
 then
   echo Less the 10 Files found
 else
