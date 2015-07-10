@@ -40,6 +40,7 @@ Tyler
 * Reading a Shell Variable: `$name`
 * Execute commands: `` `date` `` 
 * Show all Shell Variables: `set`  
+
 Note that shell variables are not inherited to Sub-Shells and need to be exported first:
 ```
 $ name=chris
