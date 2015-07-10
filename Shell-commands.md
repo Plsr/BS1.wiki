@@ -33,4 +33,24 @@ Tyler
 * `&` starts a process in the background
 * `sleep 10` waits for 10 seconds
 * `#` marks a comment, line is not executed
-* `chmod` changes the access-permissions to a file, i.e. `chmod +x process`  
+* `chmod` changes the access-permissions to a file, i.e. `chmod +x process` 
+
+##Shell Variables
+* Assigning a Shell Variable: `name=chris` (__Note:__ No Blanks for csh)
+* Reading a Shell Variable: `$name`
+* Execute commands: `` `date` `` 
+* Show all Shell Variables: `set`
+Note that shell variables are not inherited to Sub-Shells and need to be exported first:
+```
+$ name=chris
+$ echo $name
+chris
+$ sh
+sh-3.2$ echo $name
+name not found
+sh-3.2$ exit
+$ export name
+$ sh
+sh-3.2$ echo $name
+chris
+```
