@@ -27,3 +27,10 @@ Jenkins
 Oliver
 Tyler
 ```
+
+##Shell Commands
+* `|` connects two processes with a pipe, i.e. `ls | grep *.txt` first list all visible files and folders in the current directory and sends the result to `grep` which then only lists file matching the `.txt` extension.
+* `&` starts a process in the background
+* `sleep 10` waits for 10 seconds
+* `#` marks a comment, line is not executed
+* `chmod` changes the access-permissions to a file, i.e. `chmod +x process`  
