@@ -59,3 +59,20 @@ else
   echo More than 10 Files found
 fi
 ```
+
+##Other Loops
+##While
+Runs while `<condition>` is `true`
+```Shell
+while <condition>
+do
+  <instructions>;;
+done
+```
+##Until
+Runs until `<condition>` is `false`
+```Shell
+until <condition>
+do
+  <instructions>;;
+done
