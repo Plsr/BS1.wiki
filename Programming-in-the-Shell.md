@@ -16,3 +16,13 @@ do
 echo $c found a file: $i #c is the current iteration of the loop, $i the name of the file
 done
 ```
+Example output of this program could be 
+```Shell
+$ numFor
+1 found a file: namecount
+2 found a file: names
+3 found a file: names~
+4 found a file: out
+5 found a file: out~
+```
+Telling us there are 5 files in total and their names.
