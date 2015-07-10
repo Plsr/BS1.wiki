@@ -1,0 +1,1 @@
+This is pretty much what I am learning for the exam. I really don't feel like writing on paper right now.
