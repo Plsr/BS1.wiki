@@ -1,0 +1,2 @@
+A pipe makes it possible to connect two processes. A pipe is unidirectional, it has a writing and a reading end.  
+A pipe is created with the `pipe()` command: `pipe(my_pipe)` where `my_pipe` is an int array with two fields. The two fields are similar to the file descriptors, meaning `my_pipe[0]` is the reading end and `my_pipe[1]` is the writing end.
