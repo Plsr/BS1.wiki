@@ -13,3 +13,46 @@ The general procedure for using unnamed pipes is the following:
 
 __Note:__ Unnamed pipes can only be used by processes with the same parent. The pipe the two childs are operating on ist one and the same (the one we created before the fork)
 
+Heres a simple example. All we really do is using a pipe to send a string from one process to the other.  
+Note the `dup2()` command. With this, you can change the streams connected to the file descriptors. We use it to remove `stdin` or `stdout` and replace it with the reading or writing end of our pipe.
+```C
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+	int my_pipe[2];
+	pipe(my_pipe);
+
+	if(fork() == 0) {
+		printf("PID: %i \n", getpid());
+		// Change the stream connected to file descriptor 1 from stdout to my_pipe[1]
+		dup2(my_pipe[1], 1);
+		close(my_pipe[0]);
+		printf("A Message");
+	}
+	else if (fork() == 0) {
+		printf("PID: %i \n", getpid());
+		// Change the stream connected to file descriptor 0 from stdin to my_pipe[0]
+		dup2(my_pipe[0], 0);
+		close(my_pipe[1]);
+		char message[100];
+		fgets(message, 100, stdin);
+		printf("%s \n", message);
+	}
+	else {
+		close(my_pipe[0]);
+		close(my_pipe[1]);
+		wait(0);
+		wait(0);
+	}
+}
+```
+On execution, we get 
+```
+PID: 88050
+PID: 88051
+A Message
+```
+Telling us that everything worked out fine.
