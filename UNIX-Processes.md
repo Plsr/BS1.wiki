@@ -97,5 +97,6 @@ PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/X11/bin:/usr/local/git/bi
 TMPDIR=/var/folders/99/ss5vm59d57l1_svptpnwrjp00000gn/T/
 LOGNAME=Name
 HOME=/Users/Name
+...
 ```
 __NOTE:__ The first argument in `*argv[]` is always the program itself.
