@@ -100,3 +100,44 @@ HOME=/Users/Name
 ...
 ```
 __NOTE:__ The first argument in `*argv[]` is always the program itself.
+
+##Creating Process images
+With the command `exec();` we can create images of processes. `exec();` takes a bunch of arguments, for this example we'll use `execlp()` where the `l` stands for list and the `p` for path.  
+Let's use our example from earlier again. Let's say we want to write a program that let's the user decide wether he wants to use the regular `ls` command or our (way cooler, hence very much useless) programm to tell if there are more or less than 10 files in a directory:
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main() {
+	static char *command[] = {"ls","numFiles" };
+	int input;
+
+	while(1){
+		printf("Please enter a number to run a command \n");
+		printf("0: ls | 1: numFiles");
+		scanf("%i", &input);
+
+		if(!(input == 0 | input == 1)) {
+			// Wrong input, exit
+			exit(1);
+		}
+
+		int forkRet = fork();
+
+		if(forkRet == 0) {
+			// This is the child
+			execlp(command[input], command[input], 0);
+			// Program only reaches this line, if exec was not successful
+			printf("Could not execute command");
+			exit(1);
+		} else if (forkRet > 0) {
+			// This is the parent, simply waits
+			wait(0);
+		} else {
+			printf("Fork failed");
+			exit(1);
+		}
+	}
+}
+```
