@@ -51,3 +51,51 @@ I am the child, my Process-ID is 86279
 For me, i still is 1
 ```
 As we can see, the child does know about the variable `i` (we only declared it in the parent, before we used `fork()`), but it does not know about any changes the parent does to it after the `fork()`.
+
+###Environment-Variables of a program
+Normally, a program takes the following arguments:
+```C
+int main(int argc, char *argv[], char *envp[]) {
+  // Do some magic here
+}
+```
+In detail, those arguments are
+* `int argc`: an integer with the number of arguments passed to the program 
+* `char *argv[]`: an char-array containing pointers to the arguments
+* `char *envp[]`: an char-array containing pointers to the environment-variables
+
+Let's write a small program again for illustration. This program will simply print how many arguments it was called with, what the arguments are, an what its environment-variables are:
+```C
+#include <stdio.h>
+
+int main(int argc, char *argv[], char *envp[]) {
+	printf("I was called with %i arguments \n", argc);
+
+	printf("My arguments are: \n");
+	//argv ends by a 0-Bit
+	while(*argv != 0) {
+		printf("%s \n", *argv++);
+	}
+
+	printf("My environment-variables are: \n");
+	while(*envp != 0) {
+		printf("%s \n", *envp++);
+	}
+
+	return 0;
+}
+```
+This gives us the following output:
+```
+I was called with 3 arguments
+My arguments are:
+./a.out
+eins
+zwei
+My environment-variables are:
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/X11/bin:/usr/local/git/bin:/Users/Name/bin
+TMPDIR=/var/folders/99/ss5vm59d57l1_svptpnwrjp00000gn/T/
+LOGNAME=Name
+HOME=/Users/Name
+```
+__NOTE:__ The first argument in `*argv[]` is always the program itself.
