@@ -10,5 +10,6 @@ The general procedure for using unnamed pipes is the following:
  3. In the first child, close the reading end of the pipe.
  4. In the second child, close the writing end of the pipe
  5. Write something in the pipe in the first child, then read it from the pipe in the second child  
+
 __Note:__ Unnamed pipes can only be used by processes with the same parent. The pipe the two childs are operating on ist one and the same (the one we created before the fork)
 
