@@ -40,7 +40,7 @@ int main () {
 		printf("I am the child, my Process-ID is %i \n", getpid());
 		printf("For me, i still is %i \n", i);
 	}
-	return 1;
+	return 0;
 }
 ```
 This leads us to the following output:
