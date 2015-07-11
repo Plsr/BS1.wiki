@@ -104,7 +104,7 @@ __NOTE:__ The first argument in `*argv[]` is always the program itself.
 ##Creating Process images
 With the command `exec();` we can create images of processes. `exec();` takes a bunch of arguments, for this example we'll use `execlp()` where the `l` stands for list and the `p` for path.  
 
-The basic syntax of `execlp()` looks like this `execplp(<programname>, <programname>, <arg1>, <arg2>, ..., 0);`
+The basic syntax of `execlp()` looks like this `execlp(<programname>, <programname>, <arg1>, <arg2>, ..., 0);`
 
 Let's use our example from earlier again. Let's say we want to write a program that let's the user decide wether he wants to use the regular `ls` command or our (way cooler, hence very much useless) programm to tell if there are more or less than 10 files in a directory:
 ```C
@@ -144,3 +144,4 @@ int main() {
 	}
 }
 ```
+This works fine, is great as an example and not so very great in the real world.
