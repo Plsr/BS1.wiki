@@ -90,8 +90,9 @@ int main (int argc, char *argv[], char *envp[]) {
 }
 ```
 If we run both programs (in the right order, that is), we're presented the following output. Yay.
-```Shell
+```
 $ ./wMem
+ID of the shared memory is 131072
 $ ./rMem 131072
 ID i got was 131072
 Value in shared memory is 1
