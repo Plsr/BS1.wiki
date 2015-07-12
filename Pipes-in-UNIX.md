@@ -69,3 +69,72 @@ Depending on the System you are on you want to use either `mknod my_pipe p` or s
 `prw-r--r--   1 User  staff      0 Jul 12 10:25 my_pipe`. It can be deleted like a usual file using `rm my_pipe`
 
 __Note:__ A named pipe, like a file, has a path and is not available through the system by its name. So, if we want to use our named pipe in a program which is saved in a different directory we must tell the program the path to the named pipe.
+
+Let's look at an example. We use the same simple setup as in our example with the unnamed pipes, we just want to send a string between to processes, but now those processes are actually two different files.  
+Here's our writing file, `writePipe.c`:
+```C
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <string.h>
+
+int main() {
+	// Making a named pipe, 0775 is equal to chmod command
+	mkfifo("my_named_pipe", 0775);
+
+	// Opening a connection to the pipe
+	// Since we only want to write to it and not read
+	// we make it O_WRONLY
+	int pipe_connect = open("my_named_pipe", O_WRONLY);
+
+	if(pipe_connect < 0) {
+		// Open did fail, exit with error
+		exit(1);
+	}
+	else {
+		char message[] = "A Message";
+		write(pipe_connect, message, strlen(message));
+		close(pipe_connect);
+		exit(0);
+	}
+	return 0;
+}
+```
+And our reading counterpart `readPipe.c`:
+```C
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <string.h>
+
+int main() {
+
+	int pipe_connect = open("my_named_pipe", O_RDONLY);
+
+	if(pipe_connect < 0) {
+		// Open did fail, exit with error
+		exit(1);
+	}
+	else {
+		char message[256];
+		read(pipe_connect, message, 256);
+		printf("%s", message);
+		close(pipe_connect);
+		exit(0);
+	}
+	return 0;
+}
+```
+We now compile both of them 
+```
+gcc -o writepipe writePipe.c
+gcc -o readpipe readPipe.c
+```
+If we now run both of the simultaneously, we get our desired output from `readpipe`:
+`A Message`.
