@@ -27,3 +27,72 @@ With `smhctl` we can control the shared memory segement. It's arguments are:
 * `id`: The id of the memory segment we want to control
 * `cmd`: The command we want to execute on the memory segment (e.g. to delete the memory segment we would use `IPC_RMID`
 * `buffer`: Buffer for execution of the command (`IPC_RMID` needs a buffer/value of `0`)
+
+Let's look at an example of this. To keep it simple we just save an `int` to a shared memory segment in one program and then read it out with the other program afterwards.  
+First we'll need a program that creates the shared memory and the writes to it:
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+#include <sys/wait.h>
+
+int main () {
+	// We want to only save an int to the memory, so the siye of an int
+	// is big enough of a siye for our memory segment
+	int segSize = sizeof(int);
+
+	// Creating the shared memory with our size
+	int id = shmget(IPC_PRIVATE, segSize, IPC_CREAT|0666);
+
+	int *shar_mem = (int *)shmat(id, 0, 0);
+	*shar_mem = 1;
+
+	printf("ID of the shared memory is %i", id);
+
+	return 0;
+}
+```
+After that, we need a program that reads from the memory and deletes it since it has no further use in our example except from making the system slower overall:
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+#include <sys/wait.h>
+#include <string.h>
+
+int main (int argc, char *argv[], char *envp[]) {
+
+	if(*argv[1] == 0) {
+		// No argument given, error
+		exit(1);
+	}
+        
+        // Cast the second argument from char to int
+        // Remember that the first argument always is the program itself
+	int id = atoi(argv[1]);
+	printf("ID i got was %i \n", id);
+
+
+
+	int *shar_mem = (int *)shmat(id, 0, 0);
+	printf("Value in shared memory is %i \n", *shar_mem);
+
+	// Delete shared memory, no longer needed
+	shmctl(id, IPC_RMID, NULL);
+
+	return 0;
+}
+```
+If we run both programs (in the right order, that is), we're presented the following output. Yay.
+```Shell
+$ ./wMem
+$ ./rMem 131072
+ID i got was 131072
+Value in shared memory is 1
+```
