@@ -107,3 +107,5 @@ Shared Memory:
 ...
 ```
 This output tells us that there are no shared memories at the moment and everything worked out as expected. (If it didn't, we could run `ipcrm -m 131072` to delete the segment manually).
+
+####Race conditions
