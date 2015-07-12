@@ -97,3 +97,13 @@ $ ./rMem 131072
 ID i got was 131072
 Value in shared memory is 1
 ```
+
+To check if the deletion has worked, we can run `ipcs` afterwards:
+```
+$ ipcs
+...
+T     ID     KEY        MODE       OWNER    GROUP
+Shared Memory:
+...
+```
+This output tells us that there are no shared memories at the moment and everything worked out as expected. (If it didn't, we could run `ipcrm -m 131072` to delete the segment manually).
