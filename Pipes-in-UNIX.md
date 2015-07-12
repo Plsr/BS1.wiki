@@ -63,3 +63,7 @@ As you may recall, `write()` is a system function, which is built like this: `wr
 
 ##Named Pipes
 As you recall, unnamed pipes can only be used by programs descending from the same parent. We may encounter situations where we want to separate programs to be able to communicate with each other. One possibility to make this happen are named pipes.
+
+Named pipes are system persistent, meaning they keep existing after the process that created it has died. We can check this out right from the command line:
+Depending on the System you are on you want to use either `mknod my_pipe p` or simply `mkfifo my_pipe`. If we call `ls -al` now, we can see an entrance for our pipe in the directory:
+`prw-r--r--   1 User  staff      0 Jul 12 10:25 my_pipe`. It can be deleted like a usual file using `rm my_pipe`
