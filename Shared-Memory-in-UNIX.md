@@ -1,0 +1,1 @@
+Shared Memory is another concept of letting two processes communicate with each other.
