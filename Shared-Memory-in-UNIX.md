@@ -109,3 +109,13 @@ Shared Memory:
 This output tells us that there are no shared memories at the moment and everything worked out as expected. (If it didn't, we could run `ipcrm -m 131072` to delete the segment manually).
 
 ####Race conditions
+If several processes access the shared memory segment at once it may happen that race conditions occur. As an example, let's use some pseudo code (there is a fully written version in the script, again, I don't want to simply copy that).
+```
+create a shared memory 
+create two children
+in both children
+  for (shared memory < maxcount)
+    shared memory ++
+```
+If we now look at our shared memory, the value might be bigger than the maxcount we had set. Why is that?  
+Let's assume child 1 has the CPU allocated. It gets the value of shared memory (`0` in the beginning) and starts increasing it. It may happen, that one of the processes has checked if the shared memory was bigger than maxcount, which it wasn't at that time, then gets drawn away from the CPU and gets it back without checking the value of the shared memory again bevor increasing its value. Wow, that explanation sucked hard.
