@@ -121,3 +121,4 @@ If we now look at our shared memory, the value might be bigger than the maxcount
 Let's assume child 1 has the CPU allocated. It gets the value of shared memory (`0` in the beginning) and starts increasing it. It may happen, that one of the processes has checked if the shared memory was bigger than maxcount, which it wasn't at that time, then gets drawn away from the CPU and gets it back without checking the value of the shared memory again bevor increasing its value. Wow, that explanation sucked hard.
 
 ##Semaphores
+Semaphore prevent those race conditions. They can "lock" the shared memory while a program is manipulating it. All programs using the shared memory must use the same semaphore.
