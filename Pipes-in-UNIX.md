@@ -56,7 +56,7 @@ PID: 88051
 A Message
 ```
 Telling us that everything worked out fine.
-===
+---
 Instead of using `dup2()` to change the stream connected to the programs file descriptors, we could use the `write()` command, which is much cleaner.  
 As you may recall, `write()` is a system function, which is built like this: `write(<destination>, <message>, <length of message>)`. Some pages earlier we covered that `printf()` translates to `write(1, "Hello World", 11)`, where the first argument tells the system to write to the stream on file descriptor 1. We can simply change that to the name of our pipe, keeping `stdout` available for regular output.  
 `write(my_pipe, "Hello World", 11)`
