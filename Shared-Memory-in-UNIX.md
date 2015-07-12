@@ -10,8 +10,14 @@ With `shmget` we can access an existing shard memory or create a new one. It's a
 * `size`: The size of the shared memory segment
 * `flag`: Sets the access privileges for the segment, e.g. `IPC_CREAT | 0644`. If we access an existing segment we simply use `0`
 
-`id = shmat(id, addr, flag)`  
+`ptr = shmat(id, addr, flag)`  
 With `shmat` we can attach a shared memory segment to a program. It's arguments are:
+* `ptr`: Char pointer containing the address of the shared memory segment
 * `id`: The id of the memory segment we want to attach
-* `addr`: The address, usually `0` leaving the choice to the system (which is smart since it does all the memory management anyways)
+* `addr`: The address _inside_ the segment, usually `0` leaving the choice to the system (which is smart since it does all the memory management anyways)
 * `flag`: Determines who the segment is use: `0` or `SHM_RDONLY` 
+
+`result = shmdt(adrr)`  
+With `shmdt` we can detach a shared memory segment from a program. It's arguments are:
+* `result`: Int telling us if the operation was successful or not
+* `addr`: The adress of the shared memory segment. (We would use `ptr` we got from `shmat` here)
