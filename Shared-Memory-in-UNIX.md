@@ -1,1 +1,1 @@
-Shared Memory is another concept of letting two processes communicate with each other.
+Shared Memory is another concept of letting two processes communicate with each other. In difference to pipes, shared memory allows for one-to-many communication. (Practically, it would be possible with a pipe as well, but it would not be very smart).
