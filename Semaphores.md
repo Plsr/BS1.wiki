@@ -8,3 +8,9 @@ Neither of both programs will ever notice that mistake, but after all, only one 
 ###The theoretical solution
 Somehow we need to let a process, that wants to access a critical area (like the printing queue, but pretty much every construct that more than one process wants to access writing) know, that there is another process in this area right now manipulating it. Further, we need to stop the second process from manipulating the critical are while the other process has not finished yet. This needs to work even if the manipulating process gets suspended.  
 The basic solution is to let a process check if it can access the critical area. If it can't, it should be set to sleep and not be woken up until it can access the critical area.
+
+##Basic functionality of Semaphores
+A semaphore consists of three parts:
+ 1. A count-variable
+ 2. A waiting room for processes that cannot access the critical area at the moment
+ 3. Mechanisms to set processes to sleep or wake them up
