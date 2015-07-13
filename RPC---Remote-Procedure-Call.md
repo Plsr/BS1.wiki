@@ -26,3 +26,15 @@ void main(int argc, char *argv[]) {
   xdr_int(&xd, &i);
 }
 ```
+
+###Writing Clients and Server with `rpcgen`
+ 1. Write the protocol specification file (e.g. `program.x`) with the XDR-Data-Definitions and the Server-Procedures and its parameters.
+ 2. run `rpcgen program.x` which creates the following files:
+      * `program_clnt.c`
+      * `program_svc.c`
+      * `program_xdr.c`
+      * `program.h`
+ 3. Write `program_main.c` (client code) that includes `program.h`
+ 4. Compile the client (`program_main.c) and link it with `program_xdr.c` and `program_clnt.c`
+ 5. Write `program_functs.c` (the server) and include `program.h` again
+ 6. Compile the server (`program_functs.c`) and link it with `program_xdr.c` and `program_svc.c`
