@@ -55,7 +55,7 @@ With `semops` we send a struct with operations to a semaphore (`sops`). The stru
 ```C
 struct sembuf sem_down;
 sem_down.sem_num = 0; // First semaphore in group
-sem_down.sem_op = 0; //DOWN-Operation
+sem_down.sem_op = -1; //DOWN-Operation
 sem_down.sem_flg = 0;
 ```
 And similarly the `UP`-Operation:
