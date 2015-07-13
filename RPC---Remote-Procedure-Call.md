@@ -87,7 +87,7 @@ program FILEREADWRITE {
 
 main(int argc, char ** argv) {
   CLIENT *clientHandle;
-  char *serverName = "advbs08.gm.fh-koeln.de";
+  char *serverName = "server.tld";
   readargs rArgs;
   Data *data;
   clientHandle= clnt_create(serverName, FILEREADWRITE, VERSION, "tcp"); /* creates socket and a client handle*/
