@@ -69,3 +69,37 @@ Process C    6         16
 ```
 At the end of the day, the idle time is the same, but if we add all the values up `2 + 6 + 10 + 16 = 34` our average with `34 / 4 = 8.5` is lower than before.  
 __Note:__ For Shortest Job First to work properly, all jobs need to be at hand at the same time!
+
+##Memory Scheduling
+CPU Time is not the only resource that needs to be scheduled, memory needs to be managed too. Usually, a running program is located in the working memory. If the working memory is full, some processes need to be written to the hard drive and copied back in the working memory when they are needed again.  
+This process is called `swapping`.  
+
+To determine which processes should stay in the working memory and which ones need to make space, the criteria are the same as for CPU time:
+* Priority
+* How much CPU time has the process used?
+* How long has it been in the working memory?
+* How much space does it need?
+ 
+###Partitions
+In a timesharing system, the best practice are partitions which are variable in size and don't waste space they don't need.  
+In the best case, a process has enough room to grow. If it encounters the end of it's partition (maybe because the partition of another process begins there) processes need to be move around in the memory which is rather expensive, timewise.  
+
+Memory is usually managed through virtual memory. Every virtual address points to an actual hardware address. This virtual memory is managed in pages. Pages that are not used right now are written to the hard drive.
+
+There are different strategies to manage memory:
+* Bitmaps
+* Lists
+* Buddy-System
+
+####Bitmaps
+For every allocation unit, there is a bit in the bitmap indicating if it is free `0` or used `1`.
+
+####Lists
+Lists consist of 4 Entries:
+ 1. Indication if the entry is a Process (`P`) or a Hole (`L`)
+ 2. Starting Adress of the process
+ 3. Length of the segment
+ 4. Pointer to the next element
+```
+P05> L53> P86> L14>
+```
