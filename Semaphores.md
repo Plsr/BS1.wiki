@@ -24,3 +24,13 @@ A Semaphore has the following components:
   * if `COUNT > 0` lower `COUNT` by 1 (1 wakeup-signal used)
   * if `COUNT == 0` there are no wakeup-signals left, meaning the process cannot enter the critical area and therefor is set to sleep
 * A `UP`-Operation which is a generalisation of `WAKEUP`. Every call of `UP` increases the value of `COUNT` by 1 (A process has left the critical area, an other one can now enter it). One process from the waiting room is chosen to be woken up.
+
+##Semaphores in UNIX
+With a single call, a whole group of semaphores can be created. Semaphore calls are similar to the ones of shared memory.
+
+`id = semget(key, nsems, flag)`  
+With `semget` we can access an existing shard memory or create a new one. It's arguments are:
+* `id`: return value used as identifier for the segment, as always upon error returns `-1`
+* `key`: A key to identify the semaphore group (On using IPC_PRIVATE the system generates a key for us, just like shared memory)
+* `nsems`: Number of semaphores in this group
+* `flag`: Sets the access privileges for the segment, e.g. `IPC_CREAT | 0644`. If we access an existing segment we simply use `0`
