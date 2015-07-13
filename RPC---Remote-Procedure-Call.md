@@ -17,7 +17,7 @@ void main(int argc, int *argv[]) {
   xdr_int(&xd, &i);
 }
 ```
-To read from stdin, we can use `xdrstdio_create(XDR * xdrs, FILE * file, enum xdr_op op))` as well, we just need to switch out the stream like this:
+To read from stdin, we can use `xdrstdio_create(XDR * xdrs, FILE * file, enum xdr_op op))` as well, we just need to switch out the stream and set XDR to decode like this:
 ```C
 void main(int argc, char *argv[]) {
   XDR xd;
