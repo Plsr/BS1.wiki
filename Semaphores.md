@@ -14,3 +14,13 @@ A semaphore consists of three parts:
  1. A count-variable
  2. A waiting room for processes that cannot access the critical area at the moment
  3. Mechanisms to set processes to sleep or wake them up
+
+####Dijkstra's Definition
+A Semaphore has the following components:
+* A `COUNT` variable
+  * Counts all wakeup-signals or, in other words, the number of processes waiting to access a critical area
+  * If `COUNT == 0` there are no wakeup-signals to be considered
+* A `DOWN`-Operation which is a generalisation of `SLEEP`
+  * if `COUNT > 0` lower `COUNT` by 1 (1 wakeup-signal used)
+  * if `COUNT == 0` there are no wakeup-signals left, meaning the process cannot enter the critical area and therefor is set to sleep
+* A `UP`-Operation which is a generalisation of `WAKEUP`. Every call of `UP` increases the value of `COUNT` by 1 (A process has left the critical area, an other one can now enter it). One process from the waiting room is chosen to be woken up.
