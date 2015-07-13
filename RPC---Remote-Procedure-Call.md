@@ -105,6 +105,7 @@ main(int argc, char ** argv) {
   printf("length %d, data: %s\n", data->length, data->buffer);
   clnt_destroy(clientHandle); /* closes socket */
 }
+```
 
 ####`program_svc.c`
 ```C
