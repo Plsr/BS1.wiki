@@ -49,3 +49,19 @@ With `semctl` we can control a group of semaphores. It's argument are:
 * `nsem`: Number of semaphores
 * `cmd`: The actual command (e.g. `SETALL`, `GETALL` or `RPC_RMID`
 * `arg`: Buffer filled with parameters of the command. Type `union semun`
+
+####Setting up the operations of a semaphore
+With `semops` we send a struct with operations to a semaphore (`sops`). The struct is of the type `sembuf` and is built like following. First, we set the `DOWN`-Operation for a semaphore:
+```C
+struct sembuf sem_down;
+sem_down.sem_num = 0; // First semaphore in group
+sem_down.sem_op = 0; //DOWN-Operation
+sem_down.sem_flg = 0;
+```
+And similarly the `UP`-Operation:
+```C
+struct sembuf sem_up;
+sem_up.sem_num = 0; // Still the first Semaphore in the group
+sem_up.sem_op = 1; // UP-Operation
+sem_up.sem_flg = 0;
+```
