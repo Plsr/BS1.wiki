@@ -34,3 +34,10 @@ With `semget` we can access an existing shard memory or create a new one. It's a
 * `key`: A key to identify the semaphore group (On using IPC_PRIVATE the system generates a key for us, just like shared memory)
 * `nsems`: Number of semaphores in this group
 * `flag`: Sets the access privileges for the segment, e.g. `IPC_CREAT | 0644`. If we access an existing segment we simply use `0`
+
+`result = semops(id, sops, nsops)`  
+Changes the value of a semaphore in a group performing `DOWN` or `UP`  Operations. All operations are performed atomic in one block.
+* `result`: Telling us if the operation was successful or not
+* `id`: ID of the semaphore group we want to manipulate (-> return of `semget`)
+* `sops`: Operations to be performed
+* `nsops`: Number of operations we deliver 
