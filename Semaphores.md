@@ -4,3 +4,7 @@ Next, the CPU is allocated to process 2. Since it wants to print as well it foll
 After some time, the CPU gets, again, allocated to process 1. Continuing where it left, it puts its document in the next free place in the printing queue. For process 1, the next free place still is `4`, since it has saved it and does not know it was suspended in the meantime and, as well, not knowing another process accessed the queue and placed something in it. So, it puts its document in the queue at place `4`, overriding the document process 2 placed.  
 
 Neither of both programs will ever notice that mistake, but after all, only one of the two documents get printed.
+
+###The theoretical solution
+Somehow we need to let a process, that wants to access a critical area (like the printing queue, but pretty much every construct that more than one process wants to access writing) know, that there is another process in this area right now manipulating it. Further, we need to stop the second process from manipulating the critical are while the other process has not finished yet. This needs to work even if the manipulating process gets suspended.  
+The basic solution is to let a process check if it can access the critical area. If it can't, it should be set to sleep and not be woken up until it can access the critical area.
