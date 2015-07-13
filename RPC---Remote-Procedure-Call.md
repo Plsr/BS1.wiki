@@ -43,31 +43,38 @@ In the following we'll take a look at how the code for all those files looks lik
 
 ####`program.x`
 ```C
+// Define some types
 const MAX = 1000;
 typedef string FileIdentifier<80>;
 typedef int FilePointer;
 typedef int Length;
+
 struct Data {
   int length;
   char buffer[MAX];
 };
 
+// Arguments sent with the write rpc call
 struct writeargs {
   FileIdentifier f;
   FilePointer position;
   Data data;
 };
 
+// Arguments sent with the read rpc call
 struct readargs {
   FileIdentifier f;
   FilePointer position;
   Length length;
 };
 
+// The name of out service
 program FILEREADWRITE {
-  version VERSION {
-    void WRITE(writeargs)=1;
+
+  //The Version and which functions it includes
+  version VERSION { 
+    void WRITE(writeargs)=1; // Set unique IDs for the RPCs
     Data READ(readargs)=2;
-  }=2;
-} = 9999;
+  }=2; // Version number
+} = 9999; // Program number
 ```
