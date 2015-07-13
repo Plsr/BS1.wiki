@@ -21,3 +21,18 @@ In its most basic form Round-Robin is just a fifo-queue. Every process get the C
 A--B--C--D
 B--C--D--A
 ```
+
+###Priorities
+Every process has a certain priority, the process with the highest priority is executed first.  
+There are two strategies for priority allocation:
+* static
+* dynamic
+
+####Dynamic allocation
+Certain processes rely on I/O-Operations. It makes sense to execute those processes first, since they only need a small CPU time and wait for input afterwards.  
+To guarantee that the process gets the CPU allocated again quickly after the required inputs are done, there is a formula to set the Priority again:
+```
+f be the part of the quantum the process used the last time it ran. It's now priority is 1/f.  
+So, if the process only needed 2 of the given 100ms, it's new priority is 100/2 = 50.
+Equally, if it used the full quantum its new priority is 100/100 = 1
+```
