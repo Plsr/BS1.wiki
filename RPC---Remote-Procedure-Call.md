@@ -37,4 +37,37 @@ void main(int argc, char *argv[]) {
  3. Write `program_main.c` (client code) that includes `program.h`
  4. Compile the client (`program_main.c) and link it with `program_xdr.c` and `program_clnt.c`
  5. Write `program_functs.c` (the server) and include `program.h` again
- 6. Compile the server (`program_functs.c`) and link it with `program_xdr.c` and `program_svc.c`
+ 6. Compile the server (`program_functs.c`) and link it with `program_xdr.c` and `program_svc.c`  
+
+In the following we'll take a look at how the code for all those files looks like.
+
+####`program.x`
+```C
+const MAX = 1000;
+typedef string FileIdentifier<80>;
+typedef int FilePointer;
+typedef int Length;
+struct Data {
+  int length;
+  char buffer[MAX];
+};
+
+struct writeargs {
+  FileIdentifier f;
+  FilePointer position;
+  Data data;
+};
+
+struct readargs {
+  FileIdentifier f;
+  FilePointer position;
+  Length length;
+};
+
+program FILEREADWRITE {
+  version VERSION {
+    void WRITE(writeargs)=1;
+    Data READ(readargs)=2;
+  }=2;
+} = 9999;
+```
