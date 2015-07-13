@@ -95,7 +95,8 @@ main(int argc, char ** argv) {
     clnt_pcreateerror(serverName); /* unable to contact server */
     exit(1);
   }
-
+  
+  // Set up readargs struct
   rArgs.f = "data.txt";
   rArgs.position = 4;
   rArgs.length = 12;
