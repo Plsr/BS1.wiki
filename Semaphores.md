@@ -65,3 +65,10 @@ sem_up.sem_num = 0; // Still the first Semaphore in the group
 sem_up.sem_op = 1; // UP-Operation
 sem_up.sem_flg = 0;
 ```
+If we now wanted to perform an `DOWN`-Operation on a semaphore, we would simply send our defined `DOWN`-Operation with `semops`:  
+```C
+// Creating a group with 1 semaphore
+int sem_id = semget(IPC_PRIVATE, 1, IPC_CREAT|0666); 
+int opsReturn;
+opsReturn = semops(sem_id, &sem_down, 1);
+```
