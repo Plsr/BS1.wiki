@@ -72,3 +72,66 @@ int sem_id = semget(IPC_PRIVATE, 1, IPC_CREAT|0666);
 int opsReturn;
 opsReturn = semops(sem_id, &sem_down, 1);
 ```
+Here's a more complete example with shared memory involved:
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/ipc.h>
+#include <sys/shm.h>
+#include <sys/wait.h>
+#include <sys/sem.h>
+
+
+int main () {
+	int shm_id, *share_mem, sem_id;
+	unsigned shor marker[1]; // Needed as arg for semctl
+
+	// Set up Group with one Semaphore
+	semid = semgt(IPC_PRIVATE, 1, IPC_CREAT|0666);
+
+	if (sem_id == -1) {
+		// Error
+		exit(1);
+	}
+
+	marker[0] = 1;i
+
+	// Set values of all semaphores in the group to 1
+	semctl(sem_id, 1, SETALL, marker);
+
+	// Set up shared memory
+	shm_id = shmget(IPC_PRIVATE, sizeof(int) ,IPC_CREAT|0666);
+
+	// Attach shared memory
+	*shar_mem = (int *)shmat(shm_id, 0, 0);
+
+	if (shm_id == -1) {
+		// Error
+		exit(1);
+	}
+
+	// Set up strutcs for semaphore commands
+	struct sembuf down, up;
+	down.sem_num = 0;
+	down.sem_op = -1;
+	down.sem_flg = SEM_UNDO;
+	up.sem_num = 0;
+	up.sem_op = 1;
+	up.sem_flg = SEM_UNDO;
+
+	// Enter critical are
+	semop(sem_id, &down, 1);
+
+	// Do something with the shared memory
+	*shar_mem++
+
+	// Leaving the critical area
+	semop(sem_id, &up, 1);
+
+	// Clean up here...
+
+
+}
+```
