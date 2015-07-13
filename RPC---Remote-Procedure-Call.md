@@ -105,3 +105,21 @@ main(int argc, char ** argv) {
   printf("length %d, data: %s\n", data->length, data->buffer);
   clnt_destroy(clientHandle); /* closes socket */
 }
+
+####`program_svc.c`
+```C
+#include <stdio.h>
+#include <rpc/rpc.h>
+#include"FileReadWrite.h“
+
+Data * read_2 (readargs *a) {
+  int fd;
+  static Data result; // must be static 
+  fd = open(a->f, O_RDONLY);
+  lseek(fd, (off_t)a->position, SEEK_SET);
+  result.length = read(fd, result.buffer, a->length);
+  result.buffer[result.length] = '\0';
+  close(fd);
+  return &result;
+}
+```
