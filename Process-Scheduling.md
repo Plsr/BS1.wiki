@@ -36,3 +36,14 @@ f be the part of the quantum the process used the last time it ran. It's now pri
 So, if the process only needed 2 of the given 100ms, it's new priority is 100/2 = 50.
 Equally, if it used the full quantum its new priority is 100/100 = 1
 ```
+
+####Priority-Classes 
+Processes are ordered in classes
+```
+Priority 4 (highest)
+Priority 3
+Priority 2
+Priority 1 (lowest)
+```
+_Between_ the classes, simple priority-scheduling is used, _in_ the classes Round-Robin.  
+If a process has used a full quantum, it's set down one class. After I/O-Operations it can level up a class again. In the highest class, processes only run 1 quantum, in the class below 2 quantums and so on. This allows for less process changes.
