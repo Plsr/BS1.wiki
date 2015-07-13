@@ -103,3 +103,22 @@ Lists consist of 4 Entries:
 ```
 P05> L53> P86> L14>
 ```
+
+__Algorithms for allocation__:  
+ 1. First Fit
+    * First free fitting segment is used
+      * Fast, but many small empty segments gather in the beginning of the memory
+ 2. Next Fit
+    * Next free fitting segment after the last allocation
+      * A little faster the first fit
+ 3. Best Fit
+    * The smallest possible free segment
+      * Slower than the other both and tends to place small holes in the memory
+ 4. Quick Fit
+    * Keeps list with free segments of the most often requested sizes
+      * Fast, but fills the memory with small holes as well
+
+####Buddy-System
+Memory is allocated in static blocks. In the beginning, there is only one block that has the whole size (e.g. 1MB) that needs to be allocated. It gets divided by time.  
+Pro: Only a certain size needs to be managed, therefor faster.  
+Con: Segments always need to be rounded up to powers of 2. Therefore a lot of unused memory is generated.
