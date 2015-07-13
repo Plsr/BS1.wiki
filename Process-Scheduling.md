@@ -10,7 +10,14 @@ Every process only gets a certain CPU time allocated by the scheduler (nowadays 
 
 ##Scheduling-Strategies
 In general, there are two strategies:
- 1. Preemptive Scheduling
+ 1. __Preemptive Scheduling__
     * Processes can be suspended -> fairness
- 2. Run-to-completion
+ 2. __Run-to-completion__
     * Processes run until the are finished -> small overhead
+
+###Round-Robin-Scheduling
+In its most basic form Round-Robin is just a fifo-queue. Every process get the CPU allocated for a certain time after which it is suspended and enters the fifo-queue again at the last place
+```
+A--B--C--D
+B--C--D--A
+```
