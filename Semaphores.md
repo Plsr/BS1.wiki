@@ -41,3 +41,11 @@ Changes the value of a semaphore in a group performing `DOWN` or `UP`  Operation
 * `id`: ID of the semaphore group we want to manipulate (-> return of `semget`)
 * `sops`: Operations to be performed
 * `nsops`: Number of operations we deliver 
+
+`result = semctl(id, nsem, cmd, arg)`  
+With `semctl` we can control a group of semaphores. It's argument are:
+* `result`: Telling us if the operation was successful or not
+* `id`: ID of the semaphore group we want to control
+* `nsem`: Number of semaphores
+* `cmd`: The actual command (e.g. `SETALL`, `GETALL` or `RPC_RMID`
+* `arg`: Buffer filled with parameters of the command. Type `union semun`
