@@ -88,7 +88,7 @@ program FILEREADWRITE {
 main(int argc, char ** argv) {
   CLIENT *clientHandle;
   char *serverName = "advbs08.gm.fh-koeln.de";
-  readargs a;
+  readargs rArgs;
   Data *data;
   clientHandle= clnt_create(serverName, FILEREADWRITE, VERSION, "tcp"); /* creates socket and a client handle*/
   if (clientHandle==NULL){
@@ -96,11 +96,11 @@ main(int argc, char ** argv) {
     exit(1);
   }
 
-  a.f = "data.txt";
-  a.position = 4;
-  a.length = 12;
+  rArgs.f = "data.txt";
+  rArgs.position = 4;
+  rArgs.length = 12;
   
-  data = read_2(&a, clientHandle); /* call to remote read procedure, version 2 */
+  data = read_2(&rArgs, clientHandle); /* call to remote read procedure, version 2 */
   printf("length %d, data: %s\n", data->length, data->buffer);
   clnt_destroy(clientHandle); /* closes socket */
 }
