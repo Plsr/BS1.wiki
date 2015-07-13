@@ -68,3 +68,4 @@ Process D    4         10
 Process C    6         16
 ```
 At the end of the day, the idle time is the same, but if we add all the values up `2 + 6 + 10 + 16 = 34` our average with `34 / 4 = 8.5` is lower than before.
+__Note:__ For Shortest Job First to work properly, all jobs need to be at hand at the same time!
