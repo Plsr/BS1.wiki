@@ -78,3 +78,21 @@ program FILEREADWRITE {
   }=2; // Version number
 } = 9999; // Program number
 ```
+
+####`program_main.c`
+```C
+#include <stdio.h>
+#include <rpc/rpc.h>
+#include "FileReadWrite.h"
+main(int argc, char ** argv) {
+CLIENT *clientHandle;
+char *serverName = "advbs08.gm.fh-koeln.de";
+readargs a;
+Data *data;
+clientHandle= clnt_create(serverName, FILEREADWRITE, VERSION,
+"tcp"); /* creates socket and a client handle*/
+if (clientHandle==NULL){
+clnt_pcreateerror(serverName);
+/* unable to contact server */
+exit(1);
+}
