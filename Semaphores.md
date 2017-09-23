@@ -1,21 +1,21 @@
-###The basic problem
+### The basic problem
 Let's assume we have two processes, both of which want to print a document. At first, the CPU is allocated to process 1 by the scheduler. Since it wants to print something it needs to put the document it wants to print in the printing queue. So it looks up the next free place in the queue, let's say it is `4`. It saves that place into a variable to use it further. Then, the CPU is deallocated from process 1.  
 Next, the CPU is allocated to process 2. Since it wants to print as well it follows the same procedure as process 1. When requesting the next free place in the print queue, it as well receives `4` because process 1 did not yet put something in the queue. Because process 2 is not as complicated as process 1, it has some time left in its CPU timeslot and is able to place the document it wants to print in the queue. Then, the CPU gets deallocated from process 2 as well.  
 After some time, the CPU gets, again, allocated to process 1. Continuing where it left, it puts its document in the next free place in the printing queue. For process 1, the next free place still is `4`, since it has saved it and does not know it was suspended in the meantime and, as well, not knowing another process accessed the queue and placed something in it. So, it puts its document in the queue at place `4`, overriding the document process 2 placed.  
 
 Neither of both programs will ever notice that mistake, but after all, only one of the two documents get printed.
 
-###The theoretical solution
+### The theoretical solution
 Somehow we need to let a process, that wants to access a critical area (like the printing queue, but pretty much every construct that more than one process wants to access writing) know, that there is another process in this area right now manipulating it. Further, we need to stop the second process from manipulating the critical are while the other process has not finished yet. This needs to work even if the manipulating process gets suspended.  
 The basic solution is to let a process check if it can access the critical area. If it can't, it should be set to sleep and not be woken up until it can access the critical area.
 
-##Basic functionality of Semaphores
+## Basic functionality of Semaphores
 A semaphore consists of three parts:
  1. A count-variable
  2. A waiting room for processes that cannot access the critical area at the moment
  3. Mechanisms to set processes to sleep or wake them up
 
-####Dijkstra's Definition
+#### Dijkstra's Definition
 A Semaphore has the following components:
 * A `COUNT` variable
   * Counts all wakeup-signals or, in other words, the number of processes waiting to access a critical area
@@ -25,7 +25,7 @@ A Semaphore has the following components:
   * if `COUNT == 0` there are no wakeup-signals left, meaning the process cannot enter the critical area and therefor is set to sleep
 * A `UP`-Operation which is a generalisation of `WAKEUP`. Every call of `UP` increases the value of `COUNT` by 1 (A process has left the critical area, an other one can now enter it). One process from the waiting room is chosen to be woken up.
 
-##Semaphores in UNIX
+## Semaphores in UNIX
 With a single call, a whole group of semaphores can be created. Semaphore calls are similar to the ones of shared memory.
 
 `id = semget(key, nsems, flag)`  
@@ -50,7 +50,7 @@ With `semctl` we can control a group of semaphores. It's argument are:
 * `cmd`: The actual command (e.g. `SETALL`, `GETALL` or `RPC_RMID`
 * `arg`: Buffer filled with parameters of the command. Type `union semun`
 
-####Setting up the operations of a semaphore
+#### Setting up the operations of a semaphore
 With `semops` we send a struct with operations to a semaphore (`sops`). The struct is of the type `sembuf` and is built like following. First, we set the `DOWN`-Operation for a semaphore:
 ```C
 struct sembuf sem_down;
