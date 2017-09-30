@@ -1,10 +1,10 @@
-##stdin & stdout
-###File Descriptors
+## stdin & stdout
+### File Descriptors
 * `stdin` -> 0
 * `stdout` -> 1
 * `stderr` -> 2
 
-###Redirect input and output
+### Redirect input and output
 Let's assume we have a simple Text-File `names` containing an unordered list of names
 ```Tyler
 Frank
@@ -28,14 +28,14 @@ Oliver
 Tyler
 ```
 
-##Shell Commands
+## Shell Commands
 * `|` connects two processes with a pipe, i.e. `ls | grep *.txt` first list all visible files and folders in the current directory and sends the result to `grep` which then only lists file matching the `.txt` extension.
 * `&` starts a process in the background
 * `sleep 10` waits for 10 seconds
 * `#` marks a comment, line is not executed
 * `chmod` changes the access-permissions to a file, i.e. `chmod +x process` 
 
-##Shell Variables
+## Shell Variables
 * Assigning a Shell Variable: `name=chris` (__Note:__ No Blanks for csh)
 * Reading a Shell Variable: `$name`
 * Execute commands: `` `date` `` 
@@ -56,7 +56,7 @@ sh-3.2$ echo $name
 chris
 ```
 
-##Writing own commands
+## Writing own commands
 Let's say we want to write a small command that lists us the number of files and directories in our current directory. We can achieve that by using `ls | wc -l` which lists all (visible) files and directories, gives that output to `wc` which counts only the lines.
 ```
 $ vim num
@@ -68,7 +68,7 @@ $ sh num
 4
 ```
 
-###Making the command executable
+### Making the command executable
 We can now make the command executable with `chmod +x num` and call it with `./num`.  
 We can also make it executable globally by adding it to a directory we have listet in our `PATH` Variable. For illustration we'll add a new path to this variable here
 ```Shell
