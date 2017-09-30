@@ -1,6 +1,6 @@
 A pipe makes it possible to connect two processes. A pipe is unidirectional, it has a writing and a reading end. 
 
-##Unnamed Pipes
+## Unnamed Pipes
  A unnamed pipe is created with the `pipe()` command: `pipe(my_pipe)` where `my_pipe` is an int array with two fields.   
 The two fields are similar to the [file descriptors](https://github.com/Plsr/BS1/wiki/Shell-commands#file-descriptors), meaning `my_pipe[0]` is the reading end and `my_pipe[1]` is the writing end.
 
@@ -61,7 +61,7 @@ Instead of using `dup2()` to change the stream connected to the programs file de
 As you may recall, `write()` is a system function, which is built like this: `write(<destination>, <message>, <length of message>)`. Some pages earlier we covered that `printf()` translates to `write(1, "Hello World", 11)`, where the first argument tells the system to write to the stream on file descriptor 1. We can simply change that to the name of our pipe, keeping `stdout` available for regular output.  
 `write(my_pipe, "Hello World", 11)`
 
-##Named Pipes
+## Named Pipes
 As you recall, unnamed pipes can only be used by programs descending from the same parent. We may encounter situations where we want to separate programs to be able to communicate with each other. One possibility to make this happen are named pipes.
 
 Named pipes are system persistent, meaning they keep existing after the process that created it has died. We can check this out right from the command line:  
